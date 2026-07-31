@@ -1,0 +1,10 @@
+id_cliente,cliente_nombre,cliente_email,cliente_tipo
+1,Luis Ramirez,luis.r@mail.com,Individual
+2,Ana Torres,ana.torres@mail.com,Empresarial
+3,Carla Mendez,,Individual
+4,Sofia Herrera,,Individual
+5,Constructora Lira,admin@lira.com,Empresarial
+6,Carla Mendez,carla.mendez@mail.com,Individual
+7,Grupo Delta SA,contacto@delta.com,Empresarial
+8,Comercial Aztek,ventas@aztek.com,Empresarial
+9,Pedro Gomez,pedro.g@mail.com,Individual

@@ -1,0 +1,49 @@
+#imagenes correspondientes a el motor de base de datos y el gestor (postgres-pgadmin)
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: TiendaMax-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+    #Persists PostgreSQL data between container restarts 
+      - postgres_data:/var/lib/postgresql/data
+    #Creates the schema and seed data when the database volume is empty
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    
+    #Prevents dependent services from starting before postgreSQL is ready
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+
+#Provides interface for inspecting PostgreSQL
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: TiendaMax-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+      #Named volumes to perserve database information and container dependencies
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+
+volumes:
+  postgres_data:
+  api_node_modules:
+  client_node_modules:
+  pgadmin_data:
